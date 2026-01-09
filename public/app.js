@@ -8,6 +8,7 @@ const DEFAULT_RELAYS = [
 
 const relayInput = document.getElementById("relay-input");
 const addRelayBtn = document.getElementById("add-relay-btn");
+const restartBtn = document.getElementById("restart-btn");
 const relayListEl = document.getElementById("relay-list");
 const messagesEl = document.getElementById("messages");
 const foundCountEl = document.getElementById("found-count");
@@ -177,6 +178,10 @@ addRelayBtn.addEventListener("click", () => {
   saveRelays();
   relayInput.value = "";
   renderRelays();
+  restartSubscription();
+});
+
+restartBtn.addEventListener("click", () => {
   restartSubscription();
 });
 
