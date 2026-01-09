@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nostr LUD16 Finder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <div class="grid grid-cols-1 md:grid-cols-[320px_1fr] h-screen">
+    <aside class="bg-white border-r border-gray-200 p-4 overflow-auto">
+      <h1 class="text-lg font-semibold mb-3">Nostr Relays</h1>
+      <div id="relay-controls" class="flex gap-2 mb-3">
+        <input id="relay-input" type="text" placeholder="wss://relay.example.com" aria-label="Add relay" class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <button id="add-relay-btn" class="px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">Add</button>
+      </div>
+      <ul id="relay-list" class="space-y-2" aria-live="polite"></ul>
+    </aside>
+
+    <main class="p-5 overflow-auto">
+      <header class="flex items-baseline justify-between mb-3">
+        <h2 class="text-xl font-semibold">Found LUD16 Addresses</h2>
+        <div class="text-sm text-gray-600">
+          <span id="found-count" class="font-semibold">0</span>/21
+          <span id="status-text" class="ml-2"></span>
+        </div>
+      </header>
+      <section id="messages" class="space-y-2" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
