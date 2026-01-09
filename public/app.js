@@ -99,7 +99,16 @@ function addFound(lud16, pubkey) {
   title.textContent = `Found: ${lud16}`;
   const meta = document.createElement("div");
   meta.className = "text-xs text-gray-500 mt-1";
-  meta.textContent = pubkey ? `from ${pubkey}` : "";
+  if (pubkey) {
+    meta.textContent = "from ";
+    const link = document.createElement("a");
+    link.href = `https://primal.net/p/${pubkey}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "text-blue-600 hover:underline";
+    link.textContent = pubkey;
+    meta.appendChild(link);
+  }
   card.appendChild(title);
   card.appendChild(meta);
   messagesEl.prepend(card);
@@ -114,7 +123,7 @@ function addFound(lud16, pubkey) {
 }
 
 function restartSubscription() {
-  if (sub && typeof sub.close === "function") {
+  if (sub) {
     try { sub.close(); } catch (_) {}
   }
   sub = null;
